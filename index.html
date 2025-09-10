@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Panaklong na Bandila</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .flag-card {
+            transition: all 0.3s ease;
+        }
+        
+        .flag-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { filter: hue-rotate(0deg) saturate(1); box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { filter: hue-rotate(180deg) saturate(1.5); box-shadow: 0 0 20px rgba(255,165,0,0.7); }
+            100% { filter: hue-rotate(360deg) saturate(1); box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        }
+        
+        .content-hidden {
+            display: none;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 py-8 px-4">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8 text-indigo-800">100 Panaklong na Bandila</h1>
+        
+        <div id="flags-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Flags will be dynamically generated here -->
+        </div>
+    </div>
+
+    <script>
+        const flags = [
+            // Communication & Honesty
+            { id: 1, title: "Aktibong Pagtingin", desc: "Siya ay buong pansin kapag ikaw ay nagsasalita." },
+            { id: 2, title: "Bukas sa Pakikiramdam", desc: "Nagbabahagi ng kanyang mga damdamin nang walang paghihinala." },
+            { id: 3, title: "Nagtatanong", desc: "May tunay na interes sa iyong mga isa at karanasan." },
+            { id: 4, title: "Gumagamit ng \"Ako\" na Pahayag", desc: "Nagpapahayag ng kanyang mga pangangailangan nang may paggalang (\"Ako ay nararamdaman...\" sa halip na \"Ikaw lagi...\")." },
+            { id: 5, title: "Naniniwala sa Iyong Kawalan ng Salita", desc: "Nauunawaan kapag kailangan mo ng espasyo para i-proseso." },
+            { id: 6, title: "Naghahatid ng Mabuting at Masamang Balita", desc: "Hindi nakakalimutan ang mahirap na impormasyon." },
+            { id: 7, title: "Mga Tunay na Paumanhin", desc: "Tinatanggap ang responsibilidad sa kanilang mga pagkakamali nang walang pagdadahilan." },
+            { id: 8, title: "Mga Konstruktibong Punta", desc: "Nagbibigay ng puna nang mapagmahal at mapag-respeto." },
+            { id: 9, title: "Nagsisimula ng Mahirap na Usapan", desc: "Inaaddress ang mga problema nang hindi umaayon." },
+            { id: 10, title: "Nagpapasalamatan sa Iyong Input", desc: "Humihingi ng iyong opinyon sa mga desisyon na nakakaapekto sa pareho ninyo." },
+            
+            // Mutual Respect & Boundaries
+            { id: 11, title: "Naniniwala sa Iyong mga Hangganan", desc: "Nauunawaan at pinapahalagahan ang iyong mga limitasyon (pisikal, emosyonal, panahon)." },
+            { id: 12, title: "Nagpapasalamat sa Iyong Opinyon", desc: "Kahit hindi sumasang-ayon, hindi ka niya pinagwawalang-bahala." },
+            { id: 13, title: "Nagpapasalamat sa Iyong Indibidwalidad", desc: "Sumusuporta sa iyong natatanging interes, mga kaibigan, at identidad labas ng relasyon." },
+            { id: 14, title: "Trato ka bilang Pantay-Pantay", desc: "Nakikita ka bilang pantay na kasama sa lahat ng bagay." },
+            { id: 15, title: "Naniniwala sa Iyong Pagiging Pribado", desc: "Hindi humuhuli sa iyong telepono/mensahe nang walang pahintulot." },
+            { id: 16, title: "Naniningil ng Atensyon habang Ikaw ay Nagsasalita", desc: "Hinihintay ka ng matapos." },
+            { id: 17, title: "Nagpapasalamat sa Iyong mga Paggawa", desc: "Napapansin at nagpapasalamat sa iyong ginagawa." },
+            { id: 18, title: "Sumusuporta sa Iyo nang Mapag-respeto", desc: "Lumalaban para sa iyo nang wasto kahit sa mga alitan." },
+            { id: 19, title: "Naniniwala sa Iyong Pamilya/Mga Kaibigan", desc: "Gumagawa ng pagsisikap na makisalamuha sa mahahalagang tao sa iyong buhay." },
+            { id: 20, title: "Madaling Sabihin ng \"Hindi\"", desc: "Naniniwala sa iyong \"hindi\" at hindi ka pinilit." },
+            
+            // Trust & Honesty
+            { id: 21, title: "Naniningil ng mga Pangako", desc: "Natutupad ang mga pangako, maliit man o malaki." },
+            { id: 22, title: "Konsistente", desc: "Ang kanyang mga salita at gawi ay tumutugma sa paglipas ng panahon." },
+            { id: 23, title: "Nasa Tabi Kapag Kailangan", desc: "Dependable sa mga mahihirap na panahon." },
+            { id: 24, title: "Malinis sa Impormasyon", desc: "Nagbahagi ng mahahalagang impormasyon nang bukas." },
+            { id: 25, title: "Naniniwala sa Iyo", desc: "Hindi palaging nagtataka sa iyong motibo o kung saan ka pupunta." },
+            { id: 26, title: "Tinatanggap ang Responsibilidad", desc: "Tinatanggap ang kanilang mga pagkakamali at hindi pinaparatangan ang iba." },
+            { id: 27, title: "Naniniwala sa Pagiging Konpidensyal", desc: "Pinoprotektahan ang mga pribadong usapan." },
+            { id: 28, title: "Puntual", desc: "Nagpapasalamatan sa iyong panahon sa pamamagitan ng pagdating sa oras para sa mga araw/plano." },
+            { id: 29, title: "Naniningil ng mga Plano", desc: "Gumagawa ng tiyak na pagsisikap na magkasama." },
+            { id: 30, title: "Nag-aalaga ng Pananagutan", desc: "Hindi gumagawa ng mga dahilan para sa paulit-ulit na pagkatalo." },
+            
+            // Emotional Intelligence & Openness
+            { id: 31, title: "Nakokontrol ang Mga Damdamin", desc: "Nahahandle ang stress, galit, at kalungkutan nang maayos." },
+            { id: 32, title: "May Empatiya", desc: "Nagtatatangka na maunawaan ang iyong perspektiba at damdamin." },
+            { id: 33, title: "May Kamalayan sa Sarili", desc: "Nakikilala ang sariling mga trigger at mga kahinaan." },
+            { id: 34, title: "Nagbibigay ng Komfort", desc: "Alam kung paano suportahan ka nang emosyonal kapag nahihirapan ka." },
+            { id: 35, title: "Maaaring Magpaumanhin nang Mapagpakumbaba", desc: "Tinatanggap ang kasalanan nang walang depensiba." },
+            { id: 36, title: "Nagbahagi ng Pagiging Buka", desc: "Nagbubukas tungkol sa mga takot, kaba, at mga nakaraang pagsubok." },
+            { id: 37, title: "Nakikilala sa Iyong mga Pangangailangan", desc: "Nakakita ng kung ano ang maaaring tulungan ka na maramdaman na minahal o sinusuportahan." },
+            { id: 38, title: "Hindi Naglalaro ng Laro", desc: "Nagkokomunikasyon nang diretang sa halip na gamitin ang manipulasyon o pasibo-agresyon." },
+            { id: 39, title: "Naniniwala sa Iyong Pagpapahayag ng Damdamin", desc: "Encourages ka na ibahagi ang iyong mga damdamin nang walang hatol." },
+            { id: 40, title: "Nag-aalaga ng Sarili", desc: "Namamahala ng kanyang panggagalingan sa sakit at kalusugan." },
+            
+            // Shared Values & Goals
+            { id: 41, title: "Nag-uusap tungkol sa Mga Planong Hinaharap", desc: "Binabanggit ka nang bukas tungkol sa mga layuning pangmatagalang (karera, bahay, pamilya)." },
+            { id: 42, title: "Nakikipagtulungan sa mga Pangunahing Halaga", desc: "Mayroong katulad na paniniwala tungkol sa katapatan, pagmamahal, at etika sa trabaho." },
+            { id: 43, title: "Naniniwala sa Iyong mga Pagpipilian sa Buhay", desc: "Sumusuporta sa iyong karera, edukasyon, o estilo ng buhay." },
+            { id: 44, title: "Nais Magkapareho ang mga Bagay sa Matagal na Panahon", desc: "Nag-uusap nang bukas tungkol sa kompatibilidad sa kasal, mga anak, lokasyon, atbp." },
+            { id: 45, title: "Nagtatrabaho Tungkol sa Mga Karaniwang Layunin", desc: "Nagtutulong-tulong sa mga layunin na pinagsasaluhan (pinansiyal, paglalakbay, mga libangan)." },
+            { id: 46, title: "Naniniwala sa Iyong mga Pamamaraan sa Pinansya", desc: "Mayroong kompatibilidad sa pag-save, paggastos, at utang." },
+            { id: 47, title: "Nagpapasalamat sa Katulad na mga Prioridad", desc: "Sumasang-ayon sa kung ano ang pinakamahalaga sa buhay (pamilya, pakikipagsapalaran, katatagan)." },
+            { id: 48, title: "Nagpapasalamat sa Personal na Paglago", desc: "Encourages ka na hanapin ang iyong mga hilig at mga pangarap." },
+            { id: 49, title: "Nagbabahagi ng mga Gawain sa Bahay", desc: "Pare-pareho na hinahati ang mga gawain at mga tungkulin." },
+            { id: 50, title: "Masaya sa Pagiging Kasama", desc: "Nakakahanap ng mga gawain na parehong masaya." },
+            
+            // Support & Encouragement
+            { id: 51, title: "Nagpapasalamat sa Iyong mga Tagumpay", desc: "Tunay na masaya para sa iyong mga tagumpay." },
+            { id: 52, title: "Nagbibigay ng Praktikal na Tulong", desc: "Sumasali sa mga gawain o problema." },
+            { id: 53, title: "Encourages ang Iyong mga Pangarap", desc: "Naniniwala sa iyong kakayahan at ambisyon." },
+            { id: 54, title: "Nagbibigay ng Emosyonal na Suporta", desc: "Isang ligtas na tao na kung saan ka maaaring umasa sa mga mahihirap na panahon." },
+            { id: 55, title: "Nasa Tabi Mo Kapag Nahihirapan", desc: "Mananatiling tapat sa mga hamon o pagsubok." },
+            { id: 56, title: "Nagbibigay ng Lakas sa Iyong Paglago", desc: "Nagbibigay ng positibong hamon para maging mas mabuti ka." },
+            { id: 57, title: "Nagbabahagi ng mga Kayamanan", desc: "Handang magbigay ng panahon, lakas, o pera nang patas." },
+            { id: 58, title: "Naglalahad para sa Iyo", desc: "Lumalaban nang wasto para sa iyo." },
+            { id: 59, title: "Nakakalimutan ang Mahahalagang Detalye", desc: "Tinitignan ang iyong kaarawan, anibersaryo, at mga bagay na mahalaga sa iyo." },
+            { id: 60, title: "Ang Pinakamalaking Cheering Squad Mo", desc: "Nagpapasalamat nang walang kondisyon." },
+            
+            // Conflict Resolution
+            { id: 61, title: "Fokus sa Problema, Hindi sa Tao", desc: "Binabanggit ang problema, hindi ikaw mismo." },
+            { id: 62, title: "Nag-aalis Kapag Kailangan", desc: "Alam kung kailan kailangan ng pagtigil at paglamig bago magpatuloy." },
+            { id: 63, title: "Humahanap ng Komprmisyo", desc: "Naghanap ng solusyon kung saan parehong napapansin." },
+            { id: 64, title: "Hindi Gumagamit ng Wika ng Paghatol", desc: "Gumagamit ng \"kami\" sa halip na \"ikaw lagi...\"" },
+            { id: 65, title: "Naniningil ng Atensyon para sa Unawa, Hindi Lamang Para sa Sagot", desc: "Tunay na nagtatangka na maunawaan ang iyong pananaw." },
+            { id: 66, title: "Maaaring Magpaumanhin at Makasunduan", desc: "Iniwan ang mga sama ng loob pagkatapos ng mga tunay na paumanhin." },
+            { id: 67, title: "Ina-address ang mga Isyu nang Kalma", desc: "Hindi gumagamit ng sigaw, pagtawag ng pangalan, o pagpasok ng pintuan." },
+            { id: 68, title: "Tinatanggap ang Responsibilidad sa Kanyang Bahagi", desc: "Hindi pinaparatangan ang kabuuan ng kasalanan sa iyo." },
+            { id: 69, title: "Handang Humingi ng Tulong", desc: "Nagmumungkahi ng terapiyang pares kung kinakailangan." },
+            { id: 70, title: "Natutunan mula sa mga Alitan", desc: "Ginagamit ang mga alitan bilang pagkakataon na mapabuti ang relasyon." },
+            
+            // Personal Growth & Freedom
+            { id: 71, title: "Nagpatuloy sa Kanyang Sariling mga Hilig", desc: "May mga libangan at mga kaibigan na labas ng relasyon." },
+            { id: 72, title: "Nag-aalaga ng Sarili", desc: "Motivated siya at hindi depende lamang sa iyo para sa direksyon." },
+            { id: 73, title: "Nag-aalaga ng Sarili", desc: "Nagpapanatili ng mga rutina para sa pisikal at panggagalingan sa sakit." },
+            { id: 74, title: "May Ambisyon", desc: "Nagtatrabaho para sa mga personal at propesyonal na layunin nang independente." },
+            { id: 75, title: "Naniniwala sa Iyong Oras ng Pag-iisa", desc: "Nauunawaan ka kapag kailangan mo ng espasyo para sa pagpahinga." },
+            { id: 76, title: "May Kumpiyansa", desc: "Nararamdaman ang seguridad sa sarili, na binabawasan ang clinginess o pagkainggit." },
+            { id: 77, title: "Patuloy na Nag-aaral", desc: "Bumabasa, tumuttaking kurso, o humahanap ng kaalaman." },
+            { id: 78, title: "Nakahandle ng Presyon nang Independente", desc: "Namamahala ng presyon nang hindi kailangan ng patuloy na pagligtas." },
+            { id: 79, title: "Naniningil ng mga Kaibigan", desc: "Nagpapanatili ng mga relasyon sa labas ng romantikong relasyon." },
+            { id: 80, title: "Nagpapasalamat sa Personal na Espasyo", desc: "Hindi nagpapahirap o humihingi ng patuloy na pagkakasama." },
+            
+            // Future Orientation & Commitment
+            { id: 81, title: "Naglalagay ka sa Mga Planong Hinaharap", desc: "Binabanggit ka nang bukas kapag tinatalakay ang susunod na hakbang." },
+            { id: 82, title: "Nagpapakilala sa Mahahalagang Tao", desc: "Nais na ikaw ay integrado sa kanyang buhay." },
+            { id: 83, title: "Nag-uusap tungkol sa Pagbuo ng Buhay", desc: "Nag-uusap nang bukas tungkol sa pagbuo ng buhay na pinagsasaluhan (nakatira, pinansyal, atbp.)." },
+            { id: 84, title: "Nag-aalaga ng mga Sakripisyo", desc: "Handang mag-alter ng plano o prioridad para sa relasyon." },
+            { id: 85, title: "Pinaprioritisahan ang Relasyon", desc: "Gumagawa ng panahon at pagsisikap kahit sa mga abalang schedule." },
+            { id: 86, title: "May Komitment", desc: "Nagpapakita ng katapatan at eksklusibidad." },
+            { id: 87, title: "Nagtatrabaho sa Mahihirap na Panahon", desc: "Mananatiling tapat sa mga pagsubok sa halip na madaling magbitiw." },
+            { id: 88, title: "Nararamdaman ang Seguridad", desc: "Nagpapahayag ng kumpiyansa sa hinaharap ng relasyon." },
+            { id: 89, title: "Nagplano para sa Di Inaasahan", desc: "Nag-uusap tungkol sa paghandle ng malaking pagbabago sa buhay nang magkasama." },
+            { id: 90, title: "Nagpapasalamat sa Pagkakasundo", desc: "Trinatratuhan ang relasyon bilang isang prioridad, hindi isang afterthought." },
+            
+            // General Positive Traits
+            { id: 91, title: "May Sense of Humor", desc: "Maari kang tumawa nang magkasama at maghanap ng kasiyahan sa mga ordinaryong sandali." },
+            { id: 92, title: "Mabait sa Iba", desc: "Trato ka ng may paggalang sa mga manggagawa, hayop, at mga estranghero." },
+            { id: 93, title: "Nag-aalaga ng Sarili", desc: "Dressed neatly, nananatiling malinis, at namamahala ng mga pangunahing responsibilidad." },
+            { id: 94, title: "May Patience", desc: "Naghihintay nang maayos at hindi nagpapaikli." },
+            { id: 95, title: "Nakokontrol ang Pagbabago", desc: "Nakakatuwa nang maayos kapag nagbabago ang plano o lumalabas ang hindi inaasahang sitwasyon." },
+            { id: 96, title: "Optimista", desc: "Focused sa mabuti at nananatiling may pag-asa." },
+            { id: 97, title: "Nagpapasalamat Regular", desc: "Madalas na nagpapasalamat para sa mga bagay na malaki at maliit." },
+            { id: 98, title: "Reliable", desc: "Isang tao na maaari mong mabilang." },
+            { id: 99, title: "Gumagawa ka na Maging Mas Mabuti", desc: "Inspirasyon ka na lumago, maging mas mabait, at mamuhay nang mas buong-buo." },
+            { id: 100, title: "Gumagawa ka na Maging Mas Mabuti", desc: "Gumagawa ka na maging mas mabuti." }
+        ];
+
+        function createFlagCard(flag) {
+            return `
+                <div class="flag-card bg-white rounded-lg shadow-md overflow-hidden cursor-pointer" data-id="${flag.id}">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-indigo-700 mb-2">${flag.id}. ${flag.title}</h3>
+                        <p class="text-gray-600 text-sm">${flag.desc}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFlags() {
+            const gridContainer = document.getElementById('flags-grid');
+            gridContainer.innerHTML = '';
+            
+            flags.forEach(flag => {
+                gridContainer.innerHTML += createFlagCard(flag);
+            });
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH';
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                // Speak the text
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+
+        function handleFlagClick(event) {
+            const card = event.currentTarget;
+            const flagId = parseInt(card.dataset.id);
+            const flag = flags.find(f => f.id === flagId);
+            
+            if (!card.querySelector('.expanded-content')) {
+                // Create expanded content
+                const expandedContent = document.createElement('div');
+                expandedContent.className = 'expanded-content content-hidden fade-in mt-4';
+                
+                // Add image container with glow effect
+                const imageContainer = document.createElement('div');
+                imageContainer.className = 'image-container mb-4';
+                imageContainer.innerHTML = `<img src="https://picsum.photos/seed/${flag.title}/300/200.jpg" alt="${flag.title}" class="w-full h-40 object-cover rounded-lg glow-effect">`;
+                
+                // Add description
+                const description = document.createElement('p');
+                description.className = 'text-gray-700 text-sm';
+                description.textContent = flag.desc;
+                
+                expandedContent.appendChild(imageContainer);
+                expandedContent.appendChild(description);
+                card.appendChild(expandedContent);
+                
+                // Show content with animation
+                setTimeout(() => {
+                    expandedContent.classList.remove('content-hidden');
+                }, 10);
+                
+                // Speak the description
+                speakText(flag.desc);
+            } else {
+                // Remove expanded content
+                const expandedContent = card.querySelector('.expanded-content');
+                expandedContent.classList.add('content-hidden');
+                
+                // Wait for animation to finish before removing
+                setTimeout(() => {
+                    expandedContent.remove();
+                }, 500);
+            }
+        }
+
+        // Initialize
+        renderFlags();
+
+        // Add click event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            const flagCards = document.querySelectorAll('.flag-card');
+            flagCards.forEach(card => {
+                card.addEventListener('click', handleFlagClick);
+            });
+        });
+    </script>
+</body>
+</html>
